@@ -68,9 +68,16 @@ export default function CountUp({
 
   return (
     <span ref={ref} className={cn("tabular-nums", className)}>
-      {prefix}
-      {(reduced ? to : value).toFixed(decimals)}
-      {suffix}
+      <span className="sr-only">
+        {prefix}
+        {to.toFixed(decimals)}
+        {suffix}
+      </span>
+      <span aria-hidden="true">
+        {prefix}
+        {(reduced ? to : value).toFixed(decimals)}
+        {suffix}
+      </span>
     </span>
   );
 }

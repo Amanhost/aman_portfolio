@@ -1,7 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import WhatsAppButton from "@/components/ChatBoat/WhatsAppButton";
+import AmbientBackground from "@/components/layout/AmbientBackground";
+import BackToTop from "@/components/layout/BackToTop";
 import { AIAssistantOverlay, ClickSparkOverlay } from "@/components/layout/ClientOverlays";
+import CursorGlow from "@/components/layout/CursorGlow";
+import Footer from "@/components/layout/Footer";
+import Providers from "@/components/layout/Providers";
+import SiteHeader from "@/components/layout/SiteHeader";
 import ScrollProgress from "@/components/ui/effects/ScrollProgress";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
@@ -13,10 +19,17 @@ const inter = Inter({
   display: "swap",
 });
 
-const montserrat = Montserrat({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-montserrat-loaded",
+  variable: "--font-display-loaded",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono-loaded",
   display: "swap",
 });
 
@@ -72,20 +85,29 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${montserrat.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <body>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-emerald-500 focus:px-4 focus:py-2 focus:text-white"
-        >
-          Skip to main content
-        </a>
-        <ScrollProgress />
-        <ClickSparkOverlay />
-        {children}
-        <WhatsAppButton />
-        <AIAssistantOverlay />
+        <Providers>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-emerald-500 focus:px-4 focus:py-2 focus:text-ink-950"
+          >
+            Skip to main content
+          </a>
+          <ScrollProgress showPercent={false} />
+          <AmbientBackground />
+          <CursorGlow />
+          <ClickSparkOverlay />
+          <SiteHeader />
+          <main id="main-content" className="relative">
+            {children}
+          </main>
+          <Footer />
+          <BackToTop />
+          <WhatsAppButton />
+          <AIAssistantOverlay />
+        </Providers>
       </body>
     </html>
   );

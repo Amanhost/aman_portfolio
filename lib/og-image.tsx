@@ -11,7 +11,12 @@ const profileData = await readFile(
 );
 const profileSrc = `data:image/png;base64,${profileData}`;
 
-export function renderSocialImage(eyebrow: string) {
+export function renderSocialImage(
+  eyebrow: string,
+  headline: string = siteConfig.name,
+  subline = "Frontend Developer · AI Software Engineer",
+) {
+  const headlineSize = headline.length > 26 ? 60 : headline.length > 16 ? 72 : 88;
   return new ImageResponse(
     (
       <div
@@ -40,8 +45,17 @@ export function renderSocialImage(eyebrow: string) {
           >
             {eyebrow}
           </div>
-          <div style={{ display: "flex", marginTop: 20, fontSize: 88, fontWeight: 700, color: "#ffffff" }}>
-            Aman Prakash
+          <div
+            style={{
+              display: "flex",
+              marginTop: 20,
+              fontSize: headlineSize,
+              fontWeight: 700,
+              lineHeight: 1.05,
+              color: "#ffffff",
+            }}
+          >
+            {headline}
           </div>
           <div
             style={{
@@ -54,7 +68,7 @@ export function renderSocialImage(eyebrow: string) {
               color: "transparent",
             }}
           >
-            Frontend Developer · AI Software Engineer
+            {subline}
           </div>
           <div style={{ display: "flex", marginTop: 36, fontSize: 26, color: "#a3a3a3" }}>
             {siteConfig.url.replace(/^https?:\/\//, "")}

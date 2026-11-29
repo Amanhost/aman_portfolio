@@ -23,14 +23,14 @@ const quickReplies = [
 ];
 
 const responses = {
-  about: `Aman Prakash is a passionate full-stack developer with 3+ years of experience building innovative digital solutions. He specializes in React, Node.js, and modern web technologies.`,
+  about: `Aman Prakash is an AI Software Engineer and frontend specialist with 5+ years of experience building intelligent systems, cloud-native platforms, and AI-powered applications. He works with React, Next.js, Node.js, and modern web technologies.`,
   skills: `Aman's core skills include:\n• Frontend: React.js, Next.js, Tailwind CSS, Vue.js\n• Backend: Node.js, Express, Python, Django\n• DevOps: Docker, AWS, CI/CD, GitHub Actions\n• Database: MongoDB, PostgreSQL, Redis`,
-  projects: `Aman has built 25+ projects including NBFC banking software, backup service platforms, and responsive web applications. Check out the Projects section above for details!`,
-  contact: `You can reach Aman at:\n📧 amanprakash1639@gmail.com\n📱 WhatsApp: +91 8739071486\n🔗 GitHub: github.com/Amanhost\n🔗 LinkedIn: linkedin.com/in/im-aman-prakash`,
+  projects: `Aman's portfolio highlights 8 shipped systems, including NBFC lending platforms, document verification, a real-time chat app, IAM/RBAC, contract signing, payment flows, and the Uvation Service Platform. Open /projects for the full explorer.`,
+  contact: `You can reach Aman at:\n📧 amanprakash1639@gmail.com\n📱 Phone: +(91) 8303299351\n📱 WhatsApp: +91 8739071486\n🔗 GitHub: github.com/Amanhost\n🔗 LinkedIn: linkedin.com/in/im-aman-prakash`,
   resume: `You can view Aman's resume at /resume. It includes his experience, projects, skills, and career timeline in a dedicated layout.`,
   linkedin: `Aman's LinkedIn profile is: linkedin.com/in/im-aman-prakash\nYou can use it to review his professional background, roles, and network.`,
   currentCompany: `Aman is currently working as a Software Engineer at Uvation India Pvt Ltd. (Delhi) since January 2024. He has been leading platform work, RBAC, and backup service integrations there.`,
-  experience: `Aman has 3+ years of professional experience. His recent roles include:\n• Software Engineer at Uvation India Pvt Ltd.\n• Associate Software Engineer 3 at SYNORIQ R&D Pvt Ltd.\n• Software Developer Intern at SOFTPRO INDIA COMPUTER TECHNOLOGY Pvt Ltd.`,
+  experience: `Aman has 5+ years of professional experience. His roles include:\n• Software Engineer at Uvation India Pvt Ltd. (01/2024 – Present)\n• Associate Software Engineer 3 at SYNORIQ R&D Pvt Ltd. (01/2022 – 01/2024)\n• Software Developer Intern at SOFTPRO INDIA COMPUTER TECHNOLOGY Pvt Ltd. (05/2021 – 12/2021)`,
   greeting: `Hi! You can ask me about Aman's resume, LinkedIn, current company, experience, projects, skills, or contact details.`,
   fallback: `I can help with Aman's resume, LinkedIn profile, current company, work experience, projects, skills, and contact details. Try asking something like “show resume”, “current company”, or “how much experience does he have?”.`,
 } as const;
@@ -174,7 +174,7 @@ export default function AIAssistant() {
             id="ai-assistant-panel"
             role="dialog"
             aria-label="AI Assistant"
-            className="fixed bottom-24 right-6 z-50 w-[360px] max-h-[500px] rounded-2xl bg-brand-bg/95 backdrop-blur-xl border border-white/[0.08] shadow-2xl shadow-black/40 flex flex-col overflow-hidden"
+            className="fixed bottom-24 right-6 z-[60] w-[min(360px,calc(100vw-3rem))] max-h-[min(500px,calc(100dvh-8rem))] rounded-2xl bg-brand-bg/95 backdrop-blur-xl border border-white/[0.08] shadow-2xl shadow-black/40 flex flex-col overflow-hidden"
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -190,7 +190,7 @@ export default function AIAssistant() {
                   AI
                 </div>
                 <div>
-                  <p className="text-white font-semibold text-sm font-montserrat">AI Assistant</p>
+                  <p className="text-white font-semibold text-sm font-display">AI Assistant</p>
                   <p className="text-emerald-400 text-xs flex items-center gap-1">
                     <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
                     <span>Online</span>

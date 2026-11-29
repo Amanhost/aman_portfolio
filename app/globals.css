@@ -1,13 +1,26 @@
 @import "tailwindcss";
 @import "../styles/effects.css";
 
-/* Touch devices keep tap-to-hover, which the project cards rely on to reveal their links. */
+/* Touch devices keep tap-to-hover so card overlays stay reachable without a mouse. */
 @custom-variant hover (&:hover);
 
 @theme {
-  --color-brand-bg: #0b0f19;
-  --color-brand-surface: #111827;
-  --color-brand-card: #1a1f2e;
+  /* ---------- Surfaces: midnight navy → charcoal ---------- */
+  --color-ink-950: #04060b;
+  --color-ink-900: #070a11;
+  --color-ink-850: #0a0e17;
+  --color-ink-800: #0d121d;
+  --color-ink-700: #121927;
+  --color-ink-600: #1a2233;
+  --color-ink-500: #263045;
+
+  --color-brand-bg: #070a11;
+  --color-brand-surface: #0d121d;
+  --color-brand-card: #121927;
+
+  --color-fg: #e8edf4;
+  --color-fg-muted: #9aa6b8;
+  --color-fg-subtle: #6b778a;
 
   /* Palette pinned to the original hex values (Tailwind v4 defaults are OKLCH and render differently). */
   --color-emerald-50: #ecfdf5;
@@ -59,10 +72,30 @@
   --color-gray-200: #e5e7eb;
   --color-gray-900: #111827;
 
+  /* ---------- Motion ---------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
   --animate-gradient: gradient 8s ease infinite;
   --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
   --animate-glow: glow 2s ease-in-out infinite alternate;
   --animate-shimmer: shimmer 2s linear infinite;
+  --animate-spin-slow: spin 28s linear infinite;
+  --animate-spin-slower: spin 48s linear infinite reverse;
+  --animate-pulse-ring: pulse-ring 3.2s var(--ease-out-expo) infinite;
+  --animate-drift: drift 22s ease-in-out infinite;
+  --animate-enter: enter 0.9s var(--ease-out-expo) both;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 
   @keyframes gradient {
     0%,
@@ -80,7 +113,7 @@
       transform: translateY(0px);
     }
     50% {
-      transform: translateY(-20px);
+      transform: translateY(-14px);
     }
   }
 
@@ -101,29 +134,56 @@
       background-position: 200% 0;
     }
   }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    33% {
+      transform: translate3d(6%, -4%, 0) scale(1.08);
+    }
+    66% {
+      transform: translate3d(-5%, 5%, 0) scale(0.96);
+    }
+  }
 }
 
 @theme inline {
-  --font-inter: var(--font-inter-loaded), "Inter", sans-serif;
-  --font-montserrat: var(--font-montserrat-loaded), "Montserrat", sans-serif;
+  --font-sans: var(--font-inter-loaded), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-loaded), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-loaded), "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
-  --app-bg: var(--color-brand-bg);
-  --app-surface: var(--color-brand-surface);
-  --app-text: #e5e7eb;
+  --app-bg: var(--color-ink-900);
+  --app-text: var(--color-fg);
   --status-emerald: #10b981;
   --status-emerald-border: rgba(16, 185, 129, 0.3);
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.12);
+  --header-h: 4.5rem;
+  color-scheme: dark;
 }
 
 @layer base {
-  /* Tailwind v3 defaults this design was built on. */
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--line, currentColor);
   }
 
   button:not(:disabled),
@@ -133,14 +193,16 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
   }
 
   body {
-    font-family: var(--font-inter);
+    font-family: var(--font-sans);
     background-color: var(--app-bg);
     color: var(--app-text);
-    /* `clip` contains overflow without creating a scroll container,
-       which would otherwise break position: sticky in the project rail. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
 
@@ -150,26 +212,27 @@
     }
   }
 
+  ::selection {
+    background: rgba(16, 185, 129, 0.35);
+    color: #fff;
+  }
+
   :focus-visible {
     outline: 2px solid var(--status-emerald);
-    outline-offset: 2px;
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
   ::-webkit-scrollbar {
-    width: 7px;
+    width: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #0b0f19;
+    background: var(--color-ink-950);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #10b981;
-    border-radius: 12px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #34d399;
+    background: linear-gradient(180deg, #10b981, #0891b2);
     border-radius: 12px;
   }
 
@@ -185,18 +248,61 @@
   }
 }
 
+/* ---------- Surfaces ---------- */
+
+@utility surface {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012)),
+    var(--color-ink-850);
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 20px 40px -24px rgba(0, 0, 0, 0.6);
+}
+
 @utility glass {
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
 }
 
 @utility glass-strong {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 14, 23, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--line-strong);
+}
+
+@utility hairline {
+  border-color: var(--line);
+}
+
+/* ---------- Typography ---------- */
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-emerald-400);
+}
+
+@utility gradient-text {
+  background: linear-gradient(120deg, #34d399 0%, #2dd4bf 45%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility glow-text {
+  text-shadow: 0 0 40px rgba(16, 185, 129, 0.3);
+}
+
+@utility status-emerald {
+  color: var(--status-emerald);
+  border-color: var(--status-emerald-border);
 }
 
 @utility glow-emerald {
@@ -205,18 +311,26 @@
     0 0 60px rgba(16, 185, 129, 0.05);
 }
 
-@utility glow-text {
-  text-shadow: 0 0 40px rgba(16, 185, 129, 0.3);
+/* ---------- Patterns ---------- */
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-@utility gradient-text {
-  background: linear-gradient(135deg, #10b981, #14b8a6, #06b6d4);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@utility bg-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
-@utility status-emerald {
-  color: var(--status-emerald);
-  border-color: var(--status-emerald-border);
+@utility mask-fade-y {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+@utility mask-radial {
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
 }

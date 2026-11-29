@@ -9,35 +9,31 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
   }, [error]);
 
   return (
-    <main
-      id="main-content"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-brand-bg px-6 text-center"
-    >
-      <div className="orb orb-emerald -left-32 -top-32 h-80 w-80" aria-hidden="true" />
+    <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-6 pt-[var(--header-h)] text-center">
+      <div className="absolute inset-0 bg-grid mask-radial opacity-50" aria-hidden="true" />
+      <div className="absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 rounded-full bg-red-500/10 blur-[110px]" aria-hidden="true" />
 
-      <div className="relative z-10 max-w-lg" role="alert">
-        <h1 className="font-montserrat text-3xl font-bold text-white sm:text-4xl">
+      <div className="relative max-w-lg" role="alert">
+        <h1 className="font-display text-3xl font-semibold text-white sm:text-4xl">
           Something went <span className="gradient-text">wrong</span>
         </h1>
-        <p className="mt-4 text-neutral-400">
-          An unexpected error occurred while loading this page. Please try again.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
+        <p className="mt-4 text-fg-muted">An unexpected error occurred while loading this page. Please try again.</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button
             type="button"
             onClick={() => retry()}
-            className="rounded-lg bg-emerald-500 px-6 py-3 font-medium text-white transition-colors hover:bg-emerald-600"
+            className="rounded-xl bg-linear-to-r from-emerald-400 to-teal-400 px-6 py-3 font-semibold text-ink-950 transition-shadow hover:shadow-[0_10px_30px_-10px_rgba(16,185,129,0.8)]"
           >
             Try again
           </button>
           <Link
             href="/"
-            className="rounded-lg border border-emerald-500 px-6 py-3 font-medium text-emerald-400 transition-colors hover:bg-emerald-500 hover:text-white"
+            className="rounded-xl border border-white/10 px-6 py-3 font-medium text-fg transition-colors hover:border-emerald-400/50 hover:text-white"
           >
             Back to home
           </Link>
         </div>
       </div>
-    </main>
+    </section>
   );
 }
